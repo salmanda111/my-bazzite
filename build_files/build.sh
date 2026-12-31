@@ -25,4 +25,11 @@ dnf5 install -y tmux
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
+dnf5 versionlock delete terra-xorg-x11-server-Xwayland || true
+dnf5 -y swap terra-xorg-x11-server-Xwayland xorg-x11-server-Xwayland
 
+dnf5 -y copr enable lionheartp/Hyprland
+dnf5 -y install hyprland xdg-desktop-portal-hyprland hyprlock waybar rofi mako kitty
+dnf5 -y copr disable lionheartp/Hyprland
+
+rpm -q plasma-workspace kwin hyprland
